@@ -234,22 +234,91 @@ const sessionLibrary = topics.map((topic, i) => ({
 let completed=JSON.parse(localStorage.getItem('skbCompleted')||'[]'),currentLesson=0;
 function showTab(id){document.querySelectorAll('.view').forEach(x=>x.classList.add('hidden'));document.getElementById(id).classList.remove('hidden');document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('active',b.dataset.tab===id));window.scrollTo({top:0,behavior:'smooth'});updateProgress()}
 document.querySelectorAll('nav button').forEach(b=>b.addEventListener('click',()=>showTab(b.dataset.tab)));
-function renderModules(){document.getElementById('modulegrid').innerHTML=topics.map((t,i)=>`<article class="module"><small>TOPIK ${String(i+1).padStart(2,'0')}</small><strong>${t}</strong><span class="muted">${completed.includes(i)?'✓ Selesai':'Belum dipelajari'}</span><button onclick="openLesson(${i})">${lessons[i]?'Buka materi':'Lihat topik'}</button></article>`).join('')}
+
+function renderModules(){
+  document.getElementById('modulegrid').innerHTML =
+    sessionLibrary.map((item,i)=>`
+      <article class="module">
+        <small>TOPIK ${String(i+1).padStart(2,'0')}</small>
+        <strong>${item.topic}</strong>
+        <span class="muted">
+          ${item.sessions.length} sesi tersedia
+          ${completed.includes(i)?' · ✓ Topik selesai':''}
+        </span>
+        <button onclick="openLesson(${i})">
+          ${item.sessions.length?'Buka materi':'Lihat topik'}
+        </button>
+      </article>
+    `).join('');
+}
 
 function openLesson(i){
-  if(lessons[i]){
-    document.getElementById('lessoncontent').innerHTML=lessons[i].body;
-    document.getElementById('completeBtn').style.display='inline-block';
-    document.getElementById('completeBtn').textContent=
-      completed.includes(i)?'✓ Sudah ditandai selesai':'Tandai sesi selesai';
-  }else{
-    document.getElementById('lessoncontent').innerHTML=
-      `<h2>${topics[i]}</h2><p>Materi topik ini sedang disiapkan.</p>`;
-    document.getElementById('completeBtn').style.display='none';
-  }
   currentLesson=i;
+
+  const item=sessionLibrary[i];
+  const content=document.getElementById('lessoncontent');
+
+  document.getElementById('completeBtn').style.display='none';
+
+  if(item.sessions.length===0){
+    content.innerHTML=`
+      <h2>${item.topic}</h2>
+      <p class="muted">Materi untuk topik ini sedang disiapkan.</p>
+    `;
+  }else{
+    content.innerHTML=`
+      <h2>${item.topic}</h2>
+      <p class="muted">Pilih sesi yang ingin kamu pelajari.</p>
+      <div class="grid">
+        ${item.sessions.map((session,j)=>`
+          <article class="module">
+            <small>SESI ${j+1}</small>
+            <strong>${session.title}</strong>
+            <button onclick="openSession(${i},${j})">
+              Mulai sesi
+            </button>
+          </article>
+        `).join('')}
+      </div>
+    `;
+  }
+
   showTab('lesson');
 }
+
+function openSession(topicIndex,sessionIndex){
+  currentLesson=topicIndex;
+
+  const session=sessionLibrary[topicIndex].sessions[sessionIndex];
+
+  document.getElementById('lessoncontent').innerHTML=`
+    <div class="crumb">${sessionLibrary[topicIndex].topic}</div>
+    ${session.body}
+  `;
+
+  const btn=document.getElementById('completeBtn');
+  btn.style.display='inline-block';
+  btn.textContent=completed.includes(topicIndex)
+    ?'✓ Topik sudah ditandai selesai'
+    :'Tandai topik selesai';
+
+  btn.onclick=markLessonComplete;
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+
+function markLessonComplete(){
+  if(!completed.includes(currentLesson)){
+    completed.push(currentLesson);
+    localStorage.setItem('skbCompleted',JSON.stringify(completed));
+  }
+
+  updateProgress();
+  renderModules();
+
+  const btn=document.getElementById('completeBtn');
+  btn.textContent='✓ Topik sudah ditandai selesai';
+}
+
 function updateProgress(){document.getElementById('progressbar').style.width=(completed.length/13*100)+'%';document.getElementById('progresslabel').textContent=completed.length+' dari 13 topik ditandai selesai'}
 
 const qs=[
