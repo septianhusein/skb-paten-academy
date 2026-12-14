@@ -855,14 +855,19 @@ function openGeneralQuiz(){
 
 document.querySelectorAll('nav button').forEach(b=>
   b.addEventListener('click',()=>{
-    if(b.dataset.tab==='quiz'){
+    if(b.dataset.tab==='moduleQuiz'){
+      if(activeModuleQuiz!==null){
+        openModuleQuiz(activeModuleQuiz);
+      }else{
+        showTab('modules');
+      }
+    }else if(b.dataset.tab==='generalQuiz'){
       openGeneralQuiz();
     }else{
       showTab(b.dataset.tab);
     }
   })
 );
-
 function renderModules(){
   document.getElementById('modulegrid').innerHTML =
     sessionLibrary.map((item,i)=>{
