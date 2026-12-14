@@ -826,6 +826,11 @@ function renderModules(){
           <button onclick="openLesson(${i})">
             ${total?'Buka materi':'Lihat topik'}
           </button>
+          ${moduleQuizzes[i] ? `
+  <button class="secondary" onclick="openModuleQuiz(${i})">
+    Latihan Soal
+  </button>
+` : ''}
         </article>
       `;
     }).join('');
