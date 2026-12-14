@@ -1395,7 +1395,30 @@ e:"Paten sederhana diberikan untuk invensi baru yang merupakan pengembangan dari
 ];
 function renderQuiz(){document.getElementById('quizcontent').innerHTML=qs.map((q,i)=>`<div class="question"><b>${i+1}. ${q.q}</b>${q.o.map((o,j)=>`<button class="option" data-q="${i}" data-a="${j}" onclick="choose(${i},${j})">${String.fromCharCode(65+j)}. ${o}</button>`).join('')}<div id="fb${i}"></div></div>`).join('')}
 let answers={};function choose(q,a){answers[q]=a;document.querySelectorAll(`[data-q="${q}"]`).forEach(b=>b.classList.toggle('selected',Number(b.dataset.a)===a));document.getElementById('fb'+q).innerHTML=''}
-function gradeQuiz(){let score=0;qs.forEach((q,i)=>{let ok=answers[i]===q.a;if(ok)score++;document.getElementById('fb'+i).innerHTML=`<div class="feedback">${ok?'Benar.':'Belum tepat.'} ${q.e}</div>`});document.getElementById('score').innerHTML=`<h3>Nilai latihan: ${score}/${qs.length}</h3>`}
+
+function gradeQuiz(){
+  let score=0;
+
+  qs.forEach((q,i)=>{
+    const ok=answers[i]===q.a;
+
+    if(ok) score++;
+
+    document.getElementById('fb'+i).innerHTML=`
+      <div class="feedback">
+        ${ok?'Benar.':'Belum tepat.'} ${q.e}
+      </div>
+    `;
+  });
+
+  document.getElementById('score').innerHTML=`
+    <h3>Nilai latihan: ${score}/${qs.length}</h3>
+    <p>Persentase: ${Math.round(score/qs.length*100)}%</p>
+  `;
+
+  saveQuizHistory('Latihan Umum',score,qs.length);
+  renderQuizHistory();
+}
 function resetQuiz(){answers={};renderQuiz();document.getElementById('score').innerHTML=''}
 
 renderModules();
