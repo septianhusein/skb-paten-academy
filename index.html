@@ -224,6 +224,13 @@ body:`
 `
 }
 ];
+
+// Struktur materi: satu topik dapat memiliki banyak sesi
+const sessionLibrary = topics.map((topic, i) => ({
+  topic: topic,
+  sessions: lessons[i] ? [lessons[i]] : []
+}));
+
 let completed=JSON.parse(localStorage.getItem('skbCompleted')||'[]'),currentLesson=0;
 function showTab(id){document.querySelectorAll('.view').forEach(x=>x.classList.add('hidden'));document.getElementById(id).classList.remove('hidden');document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('active',b.dataset.tab===id));window.scrollTo({top:0,behavior:'smooth'});updateProgress()}
 document.querySelectorAll('nav button').forEach(b=>b.addEventListener('click',()=>showTab(b.dataset.tab)));
