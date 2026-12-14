@@ -71,7 +71,7 @@ tbody tr:hover{
 <div class="panel"><span class="pill">Peta belajar</span><h2>Selamat datang!</h2>
 <p>Materi disusun mengikuti kisi-kisi SKB Pemeriksa Paten Ahli Pertama. Kita akan belajar dalam sesi kecil agar mudah dipahami dan didiskusikan.</p>
 <div class="muted">Progres belajar</div><div class="progress"><span id="progressbar"></span></div><p id="progresslabel" class="muted">0 dari 13 topik ditandai selesai</p>
-<div class="actions"><button class="primary" onclick="showTab('modules')">Mulai belajar</button><button class="secondary" onclick="showTab('quiz')">Kerjakan latihan</button></div></div>
+<div class="actions"><button class="primary" onclick="showTab('modules')">Mulai belajar</button><button class="secondary" onclick="openGeneralQuiz()">Kerjakan latihan</button></div></div>
 <div class="panel"><h2>Strategi belajar</h2><div class="grid">
 <div><h3>01 · Pahami</h3><p class="muted">Kenali istilah, prinsip, dan dasar hukum paten.</p></div>
 <div><h3>02 · Analisis</h3><p class="muted">Latih cara berpikir pemeriksa melalui contoh sederhana.</p></div>
@@ -825,8 +825,40 @@ function showTab(id){
   window.scrollTo({top:0,behavior:'smooth'});
   updateProgress();
 }
-document.querySelectorAll('nav button').forEach(b=>b.addEventListener('click',()=>showTab(b.dataset.tab)));
 
+function openGeneralQuiz(){
+  activeModuleQuiz=null;
+  answers={};
+
+  document.querySelector('#quiz h2').textContent=
+    'Latihan pemahaman · Modul 01';
+
+  document.querySelector('#quiz p').textContent=
+    'Pilih satu jawaban yang paling tepat.';
+
+  renderQuiz();
+
+  document.querySelector('#quiz .actions .primary').onclick=
+    gradeQuiz;
+
+  document.querySelector('#quiz .actions .secondary').onclick=
+    resetQuiz;
+
+  showTab('quiz');
+
+  savedNavigation.mode='generalQuiz';
+  saveNavigation();
+}
+
+document.querySelectorAll('nav button').forEach(b=>
+  b.addEventListener('click',()=>{
+    if(b.dataset.tab==='quiz'){
+      openGeneralQuiz();
+    }else{
+      showTab(b.dataset.tab);
+    }
+  })
+);
 
 function renderModules(){
   document.getElementById('modulegrid').innerHTML =
