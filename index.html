@@ -79,13 +79,28 @@ tbody tr:hover{
 </div></div></section>
 <section id="modules" class="view hidden"><div class="panel"><h2>Daftar modul</h2><p class="muted">Pilih topik untuk melihat sesi belajar. Materi akan dilengkapi bertahap dengan rujukan resmi.</p><div id="modulegrid" class="grid"></div></div></section>
 <section id="lesson" class="view hidden"><div class="panel"><div class="crumb"><a href="#" onclick="showTab('modules');return false">Modul belajar</a> / Sesi materi</div><div id="lessoncontent"></div><div class="actions"><button class="secondary" onclick="showTab('modules')">Kembali ke daftar modul</button><button class="primary" id="completeBtn">Tandai selesai</button></div></div></section>
-<section id="quiz" class="view hidden"><div class="panel"><h2>Latihan pemahaman · Modul 01</h2><p class="muted">Pilih satu jawaban. Setelah menjawab, baca pembahasannya.</p><div id="quizcontent"></div><div class="actions"><button class="primary" onclick="gradeQuiz()">Periksa jawaban</button><button class="secondary" onclick="resetQuiz()">Ulangi latihan</button></div><div id="score" aria-live="polite"></div></div></section>
+<section id="quiz" class="view hidden">
+  <div class="panel">
+    <h2>Latihan pemahaman · Modul 01</h2>
+    <p class="muted">Pilih satu jawaban. Setelah menjawab, baca pembahasannya.</p>
 
-<div id="quizhistory">
-  <h3>Riwayat Nilai</h3>
-  <p class="muted">Belum ada riwayat latihan. Selesaikan kuis untuk melihat hasilmu di sini.</p>
-  <div id="quizhistorycontent"></div>
-</div>
+    <div id="quizcontent"></div>
+
+    <div class="actions">
+      <button class="primary" onclick="gradeQuiz()">Periksa jawaban</button>
+      <button class="secondary" onclick="resetQuiz()">Ulangi latihan</button>
+    </div>
+
+    <div id="score" aria-live="polite"></div>
+
+    <div id="quizhistory">
+      <h3>Riwayat Nilai</h3>
+      <p class="muted">Belum ada riwayat latihan. Selesaikan kuis untuk melihat hasilmu di sini.</p>
+      <div id="quizhistorycontent"></div>
+    </div>
+  </div>
+</section>
+
 </main><footer>SKB Paten Academy · Materi belajar, bukan pengganti naskah peraturan resmi.</footer>
 <script>
 const topics=[
