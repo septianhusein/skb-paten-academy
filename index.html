@@ -1491,6 +1491,9 @@ function openModuleQuiz(index){
     resetModuleQuiz;
 
   showTab('quiz');
+  savedNavigation.mode='moduleQuiz';
+savedNavigation.topic=index;
+saveNavigation();
 }
 
 function renderModuleQuiz(){
@@ -1793,6 +1796,12 @@ if(savedNavigation.tab==='lesson'){
         : 0
     );
   }
+}else if(
+  savedNavigation.tab==='quiz' &&
+  savedNavigation.mode==='moduleQuiz' &&
+  moduleQuizzes[savedNavigation.topic]
+){
+  openModuleQuiz(savedNavigation.topic);
 }else if(['home','modules','quiz'].includes(savedNavigation.tab)){
   showTab(savedNavigation.tab);
 }else{
