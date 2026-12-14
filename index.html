@@ -1122,5 +1122,26 @@ function renderQuiz(){document.getElementById('quizcontent').innerHTML=qs.map((q
 let answers={};function choose(q,a){answers[q]=a;document.querySelectorAll(`[data-q="${q}"]`).forEach(b=>b.classList.toggle('selected',Number(b.dataset.a)===a));document.getElementById('fb'+q).innerHTML=''}
 function gradeQuiz(){let score=0;qs.forEach((q,i)=>{let ok=answers[i]===q.a;if(ok)score++;document.getElementById('fb'+i).innerHTML=`<div class="feedback">${ok?'Benar.':'Belum tepat.'} ${q.e}</div>`});document.getElementById('score').innerHTML=`<h3>Nilai latihan: ${score}/${qs.length}</h3>`}
 function resetQuiz(){answers={};renderQuiz();document.getElementById('score').innerHTML=''}
-renderModules();renderQuiz();updateProgress();
+
+renderModules();
+renderQuiz();
+updateProgress();
+
+if(savedNavigation.tab==='lesson'){
+  if(savedNavigation.mode==='session' &&
+     sessionLibrary[savedNavigation.topic]?.sessions[savedNavigation.session]){
+    showTab('lesson');
+    openSession(savedNavigation.topic,savedNavigation.session);
+  }else{
+    openLesson(
+      sessionLibrary[savedNavigation.topic]
+        ? savedNavigation.topic
+        : 0
+    );
+  }
+}else if(['home','modules','quiz'].includes(savedNavigation.tab)){
+  showTab(savedNavigation.tab);
+}else{
+  showTab('home');
+}
 </script></body></html>
