@@ -835,6 +835,9 @@ function renderModules(){
 
 function openLesson(i){
   currentLesson=i;
+  savedNavigation.topic=i;
+  savedNavigation.mode='list';
+  saveNavigation();
 
   const item=sessionLibrary[i];
   const content=document.getElementById('lessoncontent');
@@ -878,6 +881,11 @@ function openLesson(i){
 function openSession(topicIndex,sessionIndex){
   currentLesson=topicIndex;
   currentSessionKey=topicIndex+'-'+sessionIndex;
+  savedNavigation.tab='lesson';
+  savedNavigation.mode='session';
+  savedNavigation.topic=topicIndex;
+  savedNavigation.session=sessionIndex;
+  saveNavigation();
 
   const session=sessionLibrary[topicIndex].sessions[sessionIndex];
   const done=completedSessions.includes(currentSessionKey);
