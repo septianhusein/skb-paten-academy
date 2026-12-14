@@ -839,11 +839,15 @@ function renderModules(){
       return `
         <article class="module">
           <small>TOPIK ${String(i+1).padStart(2,'0')}</small>
-          <strong>${item.topic}</strong>
-          <span class="muted">
-            ${done} dari ${total} sesi selesai
-            ${total>0 && done===total?' · ✓ Topik selesai':''}
-          </span>
+          <strong>${item.topic}</strong>       
+  <span class="muted">
+  ${total===0
+    ? 'Materi belum tersedia'
+    : done===total
+      ? '✓ Topik selesai'
+      : done+' dari '+total+' sesi selesai · Belum selesai'}
+</span>
+
           <button onclick="openLesson(${i})">
             ${total?'Buka materi':'Lihat topik'}
           </button>
