@@ -334,6 +334,96 @@ o:[
 a:1,
 e:"Hak paten pada dasarnya berlaku di wilayah negara atau yurisdiksi yang memberikan perlindungan."
 }
+
+,
+{
+q:"Apa objek utama yang dilindungi oleh paten?",
+o:[
+"Tanda yang membedakan barang atau jasa",
+"Invensi di bidang teknologi",
+"Karya seni dan sastra",
+"Informasi bisnis yang dirahasiakan"
+],
+a:1,
+e:"Paten melindungi invensi di bidang teknologi, bukan nama merek atau karya seni."
+},
+{
+q:"Perlindungan merek terutama diberikan terhadap apa?",
+o:[
+"Solusi teknis suatu mesin",
+"Tampilan estetis suatu produk",
+"Tanda yang membedakan barang atau jasa",
+"Metode produksi yang dirahasiakan"
+],
+a:2,
+e:"Merek berfungsi sebagai tanda pembeda barang dan/atau jasa dalam kegiatan perdagangan."
+},
+{
+q:"Manakah contoh objek perlindungan hak cipta?",
+o:[
+"Mekanisme baru pada mesin",
+"Logo merek dagang sebagai tanda pembeda",
+"Buku panduan yang ditulis oleh seseorang",
+"Metode produksi rahasia perusahaan"
+],
+a:2,
+e:"Hak cipta melindungi karya di bidang ilmu pengetahuan, seni, dan sastra, termasuk buku."
+},
+{
+q:"Apa yang menjadi fokus perlindungan desain industri?",
+o:[
+"Fungsi teknis mesin",
+"Tampilan estetis suatu produk",
+"Nama perusahaan",
+"Rumus kimia rahasia"
+],
+a:1,
+e:"Desain industri berfokus pada kreasi bentuk, konfigurasi, komposisi garis atau warna yang memberikan kesan estetis pada produk."
+},
+{
+q:"Informasi metode produksi yang dirahasiakan perusahaan dan memiliki nilai ekonomi dapat dilindungi sebagai apa?",
+o:[
+"Paten",
+"Merek",
+"Rahasia Dagang",
+"Hak Cipta"
+],
+a:2,
+e:"Rahasia Dagang melindungi informasi yang tidak diketahui umum, memiliki nilai ekonomi, dan dijaga kerahasiaannya."
+},
+{
+q:"Menurut UU Paten, invensi berkaitan dengan apa?",
+o:[
+"Setiap ide tanpa harus diwujudkan",
+"Ide inventor yang dituangkan dalam pemecahan masalah spesifik di bidang teknologi",
+"Nama produk yang digunakan perusahaan",
+"Setiap bentuk karya seni"
+],
+a:1,
+e:"Invensi merupakan ide inventor yang dituangkan ke dalam kegiatan pemecahan masalah spesifik di bidang teknologi berupa produk atau proses, atau penyempurnaannya."
+},
+{
+q:"Apa saja persyaratan utama agar suatu invensi dapat diberikan paten?",
+o:[
+"Baru, mengandung langkah inventif, dan dapat diterapkan dalam industri",
+"Murah, populer, dan mudah dipasarkan",
+"Memiliki merek, logo, dan kemasan",
+"Sudah diproduksi secara massal"
+],
+a:0,
+e:"Pasal 3 UU Paten mengatur persyaratan kebaruan, langkah inventif, dan dapat diterapkan dalam industri."
+},
+{
+q:"Apa karakteristik utama paten sederhana?",
+o:[
+"Melindungi semua karya seni",
+"Melindungi tanda pembeda barang",
+"Melindungi invensi baru berupa pengembangan dari produk atau proses yang telah ada dan dapat diterapkan dalam industri",
+"Melindungi informasi rahasia tanpa batas waktu"
+],
+a:2,
+e:"Paten sederhana diberikan untuk invensi baru yang merupakan pengembangan dari produk atau proses yang telah ada dan dapat diterapkan dalam industri."
+}
 ];
 function renderQuiz(){document.getElementById('quizcontent').innerHTML=qs.map((q,i)=>`<div class="question"><b>${i+1}. ${q.q}</b>${q.o.map((o,j)=>`<button class="option" data-q="${i}" data-a="${j}" onclick="choose(${i},${j})">${String.fromCharCode(65+j)}. ${o}</button>`).join('')}<div id="fb${i}"></div></div>`).join('')}
 let answers={};function choose(q,a){answers[q]=a;document.querySelectorAll(`[data-q="${q}"]`).forEach(b=>b.classList.toggle('selected',Number(b.dataset.a)===a));document.getElementById('fb'+q).innerHTML=''}
