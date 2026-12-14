@@ -1033,6 +1033,49 @@ let activeModuleQuiz=null;
 let moduleAnswers={};
 let activeQuizQuestions=[];
 
+
+function getQuizHistory(){
+  try{
+    return JSON.parse(localStorage.getItem('skbQuizHistory')||'[]');
+  }catch(error){
+    return [];
+  }
+}
+
+function saveQuizHistory(name,score,total){
+  const history=getQuizHistory();
+
+  history.unshift({
+    name:name,
+    score:score,
+    total:total,
+    percentage:Math.round(score/total*100),
+    date:new Date().toLocaleString('id-ID')
+  });
+
+  localStorage.setItem('skbQuizHistory',JSON.stringify(history));
+}
+
+function renderQuizHistory(){
+  const container=document.getElementById('quizhistorycontent');
+  if(!container) return;
+
+  const history=getQuizHistory();
+
+  if(history.length===0){
+    container.innerHTML='<p class="muted">Belum ada riwayat latihan. Selesaikan kuis untuk melihat hasilmu di sini.</p>';
+    return;
+  }
+
+  container.innerHTML=history.map(item=>`
+    <div class="panel">
+      <b>${item.name}</b>
+      <p>Nilai: ${item.score}/${item.total} (${item.percentage}%)</p>
+      <small class="muted">${item.date}</small>
+    </div>
+  `).join('');
+}
+
 function shuffleArray(array){
   const result=[...array];
 
