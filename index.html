@@ -163,12 +163,96 @@ function renderModules(){document.getElementById('modulegrid').innerHTML=topics.
 function openLesson(i){if(i!==0){document.getElementById('lessoncontent').innerHTML=`<h2>${topics[i]}</h2><p>Materi topik ini sedang disiapkan. Kita akan mengisinya dengan pembahasan bertahap dan sumber resmi sebelum digunakan untuk belajar.</p>`;document.getElementById('completeBtn').style.display='none'}else{document.getElementById('lessoncontent').innerHTML=lessons[0].body;document.getElementById('completeBtn').style.display='inline-block'}currentLesson=i;showTab('lesson')}
 document.getElementById('completeBtn').addEventListener('click',()=>{if(!completed.includes(currentLesson))completed.push(currentLesson);localStorage.setItem('skbCompleted',JSON.stringify(completed));renderModules();updateProgress();document.getElementById('completeBtn').textContent='✓ Sudah ditandai selesai'});
 function updateProgress(){document.getElementById('progressbar').style.width=(completed.length/13*100)+'%';document.getElementById('progresslabel').textContent=completed.length+' dari 13 topik ditandai selesai'}
+
 const qs=[
-{q:"Apa yang menjadi dasar utama perlindungan Kekayaan Intelektual?",o:["Semata-mata benda fisik yang dimiliki","Hasil olah pikir manusia yang memenuhi ketentuan perlindungan","Setiap gagasan yang pernah disampaikan","Semua informasi yang beredar di internet"],a:1,e:"KI berkaitan dengan hasil olah pikir manusia. Namun, setiap jenis KI memiliki objek, syarat, dan ruang lingkup perlindungan yang berbeda."},
-{q:"Paten termasuk ke dalam kelompok KI yang terutama berkaitan dengan…",o:["Teknologi dan invensi","Karya musik saja","Identitas dagang saja","Rahasia pribadi"],a:0,e:"Paten merupakan perlindungan KI di bidang teknologi atas invensi yang memenuhi persyaratan hukum."},
-{q:"Apakah semua ide otomatis dapat memperoleh paten?",o:["Ya, semua ide otomatis dilindungi","Ya, jika disimpan dalam catatan pribadi","Tidak, harus diwujudkan sebagai invensi dan memenuhi persyaratan paten","Tidak, karena paten hanya untuk perusahaan"],a:2,e:"Ide abstrak saja tidak otomatis menjadi objek paten. Invensi harus dinilai berdasarkan persyaratan yang ditentukan undang-undang."},
-{q:"Salah satu tujuan perlindungan KI adalah…",o:["Menghambat seluruh penyebaran pengetahuan","Mendorong kreativitas dan inovasi","Menghapus persaingan usaha","Memberi hak tanpa batas waktu untuk semua karya"],a:1,e:"Perlindungan KI dirancang untuk memberi kepastian hak sekaligus mendorong kreativitas, inovasi, dan manfaat sosial."},
-{q:"Dalam belajar hukum paten, rumusan definisi yang mengikat harus dirujuk pada…",o:["Unggahan media sosial","Pendapat tanpa sumber","Peraturan perundang-undangan resmi","Iklan layanan"],a:2,e:"Untuk persiapan pemeriksaan paten, gunakan naskah peraturan resmi sebagai rujukan utama; penjelasan lain membantu memahami konteks."}
+{
+q:"Apa tujuan utama sistem paten?",
+o:[
+"Memberikan hak eksklusif kepada inventor sebagai penghargaan atas invensinya",
+"Melarang seluruh pihak melakukan penelitian",
+"Memberikan monopoli selamanya kepada inventor",
+"Menghapus kewajiban pengungkapan invensi"
+],
+a:0,
+e:"Sistem paten memberikan hak eksklusif dalam jangka waktu tertentu sebagai imbalan atas pengungkapan invensi kepada publik."
+},
+{
+q:"Apa prinsip National Treatment dalam Paris Convention?",
+o:[
+"Pemohon asing selalu mendapat prioritas",
+"Negara anggota memberikan perlakuan yang sama kepada warga negara anggota lainnya",
+"Paten berlaku otomatis di seluruh dunia",
+"Semua negara wajib memiliki undang-undang yang sama"
+],
+a:1,
+e:"National Treatment berarti warga negara anggota lain memperoleh perlakuan yang sama dengan warga negara sendiri dalam perlindungan kekayaan industri."
+},
+{
+q:"Apa yang dimaksud dengan Right of Priority?",
+o:[
+"Hak untuk memperpanjang masa berlaku paten",
+"Hak untuk mengajukan permohonan paten tanpa pemeriksaan",
+"Hak menggunakan tanggal pengajuan pertama sebagai dasar prioritas untuk pengajuan berikutnya di negara lain",
+"Hak memperoleh paten secara otomatis"
+],
+a:2,
+e:"Right of Priority memberikan kesempatan mengajukan permohonan di negara lain dengan mengklaim tanggal pengajuan pertama, sesuai ketentuan konvensi."
+},
+{
+q:"Berapa jangka waktu prioritas untuk permohonan paten berdasarkan Paris Convention?",
+o:[
+"6 bulan",
+"12 bulan",
+"18 bulan",
+"24 bulan"
+],
+a:1,
+e:"Untuk paten dan model utilitas, jangka waktu prioritas adalah 12 bulan."
+},
+{
+q:"Apa fungsi utama Patent Cooperation Treaty (PCT)?",
+o:[
+"Menerbitkan satu paten yang berlaku di seluruh dunia",
+"Mempermudah proses pengajuan permohonan paten internasional melalui satu jalur pengajuan awal",
+"Menghapus pemeriksaan substantif di setiap negara",
+"Menggantikan seluruh hukum paten nasional"
+],
+a:1,
+e:"PCT menyediakan sistem pengajuan internasional. Keputusan pemberian paten tetap berada pada kantor paten nasional atau regional."
+},
+{
+q:"TRIPS Agreement merupakan perjanjian yang berada dalam kerangka organisasi apa?",
+o:[
+"WIPO",
+"WTO",
+"ASEAN",
+"UNESCO"
+],
+a:1,
+e:"TRIPS merupakan perjanjian dalam kerangka WTO yang menetapkan standar minimum perlindungan kekayaan intelektual."
+},
+{
+q:"Apa perbedaan mendasar antara PCT dan TRIPS?",
+o:[
+"PCT mengatur jalur pengajuan paten internasional, sedangkan TRIPS mengatur standar minimum perlindungan KI",
+"PCT mengatur perdagangan, sedangkan TRIPS mengatur pengajuan paten",
+"Keduanya menerbitkan paten internasional",
+"Keduanya hanya berlaku untuk negara ASEAN"
+],
+a:0,
+e:"PCT berkaitan dengan prosedur pengajuan paten internasional, sedangkan TRIPS menetapkan standar minimum perlindungan KI bagi anggota WTO."
+},
+{
+q:"Mengapa paten disebut memiliki sifat teritorial?",
+o:[
+"Karena paten berlaku di seluruh dunia",
+"Karena paten hanya berlaku di negara tempat perlindungannya diberikan",
+"Karena paten hanya berlaku di negara asal inventor",
+"Karena paten tidak dapat dilisensikan"
+],
+a:1,
+e:"Hak paten pada dasarnya berlaku di wilayah negara atau yurisdiksi yang memberikan perlindungan."
+}
 ];
 function renderQuiz(){document.getElementById('quizcontent').innerHTML=qs.map((q,i)=>`<div class="question"><b>${i+1}. ${q.q}</b>${q.o.map((o,j)=>`<button class="option" data-q="${i}" data-a="${j}" onclick="choose(${i},${j})">${String.fromCharCode(65+j)}. ${o}</button>`).join('')}<div id="fb${i}"></div></div>`).join('')}
 let answers={};function choose(q,a){answers[q]=a;document.querySelectorAll(`[data-q="${q}"]`).forEach(b=>b.classList.toggle('selected',Number(b.dataset.a)===a));document.getElementById('fb'+q).innerHTML=''}
