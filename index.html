@@ -1090,15 +1090,6 @@ function renderQuizHistory(){
   `;
 }
 
-  container.innerHTML=history.map(item=>`
-    <div class="panel">
-      <b>${item.name}</b>
-      <p>Nilai: ${item.score}/${item.total} (${item.percentage}%)</p>
-      <small class="muted">${item.date}</small>
-    </div>
-  `).join('');
-}
-
 function shuffleArray(array){
   const result=[...array];
 
