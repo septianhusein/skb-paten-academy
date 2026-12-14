@@ -1791,6 +1791,27 @@ a:2,
 e:"Paten sederhana diberikan untuk invensi baru yang merupakan pengembangan dari produk atau proses yang telah ada dan dapat diterapkan dalam industri."
 }
 ];
+let shuffledGeneralQuestions=[];
+
+function prepareGeneralQuiz(){
+  shuffledGeneralQuestions=shuffleArray(
+    qs.map(q=>{
+      const options=q.o.map((option,index)=>({
+        text:option,
+        correct:index===q.a
+      }));
+
+      const shuffledOptions=shuffleArray(options);
+
+      return {
+        q:q.q,
+        o:shuffledOptions.map(item=>item.text),
+        a:shuffledOptions.findIndex(item=>item.correct),
+        e:q.e
+      };
+    })
+  );
+}
 function renderQuiz(){document.getElementById('quizcontent').innerHTML=qs.map((q,i)=>`<div class="question"><b>${i+1}. ${q.q}</b>${q.o.map((o,j)=>`<button class="option" data-q="${i}" data-a="${j}" onclick="choose(${i},${j})">${String.fromCharCode(65+j)}. ${o}</button>`).join('')}<div id="fb${i}"></div></div>`).join('')}
 let answers={};function choose(q,a){answers[q]=a;document.querySelectorAll(`[data-q="${q}"]`).forEach(b=>b.classList.toggle('selected',Number(b.dataset.a)===a));document.getElementById('fb'+q).innerHTML=''}
 
