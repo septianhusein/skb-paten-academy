@@ -939,20 +939,30 @@ function openSession(topicIndex,sessionIndex){
   window.scrollTo({top:0,behavior:'smooth'});
 }
 
-function markSessionComplete(){
-  if(!completedSessions.includes(currentSessionKey)){
-    completedSessions.push(currentSessionKey);
 
-    localStorage.setItem(
-      'skbCompletedSessions',
-      JSON.stringify(completedSessions)
+function markSessionComplete(){
+  if(completedSessions.includes(currentSessionKey)){
+    completedSessions=completedSessions.filter(
+      key=>key!==currentSessionKey
     );
+  }else{
+    completedSessions.push(currentSessionKey);
   }
+
+  localStorage.setItem(
+    'skbCompletedSessions',
+    JSON.stringify(completedSessions)
+  );
 
   updateProgress();
   renderModules();
 
-  document.getElementById('completeBtn').textContent='✓ Sesi sudah selesai';
+  const isDone=completedSessions.includes(currentSessionKey);
+
+  document.getElementById('completeBtn').textContent=
+    isDone
+      ? '✓ Sesi sudah selesai (klik untuk membatalkan)'
+      : 'Tandai sesi selesai';
 }
 
 function updateProgress(){
