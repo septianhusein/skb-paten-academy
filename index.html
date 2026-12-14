@@ -1057,6 +1057,7 @@ function saveQuizHistory(name,score,total){
 }
 
 
+
 function renderQuizHistory(){
   const container=document.getElementById('quizhistorycontent');
   if(!container) return;
@@ -1071,12 +1072,40 @@ function renderQuizHistory(){
   const totalAttempts=history.length;
   const highestScore=Math.max(...history.map(item=>item.percentage));
 
+  const moduleHistory=history.filter(item=>
+    item.name.startsWith('Latihan Modul ')
+  );
+
+  const moduleScores={};
+
+  moduleHistory.forEach(item=>{
+    if(
+      !moduleScores[item.name] ||
+      item.percentage>moduleScores[item.name]
+    ){
+      moduleScores[item.name]=item.percentage;
+    }
+  });
+
+  const moduleRecap=Object.entries(moduleScores)
+    .sort((a,b)=>a[0].localeCompare(b[0]))
+    .map(([name,score])=>`
+      <div class="panel">
+        <b>${name}</b>
+        <p>Nilai tertinggi: <b>${score}%</b></p>
+      </div>
+    `).join('');
+
   container.innerHTML=`
     <div class="panel">
       <h3>Rekap Belajar</h3>
       <p>Total latihan dikerjakan: <b>${totalAttempts} kali</b></p>
-      <p>Nilai tertinggi: <b>${highestScore}%</b></p>
+      <p>Nilai tertinggi keseluruhan: <b>${highestScore}%</b></p>
     </div>
+
+    <h3>Nilai Tertinggi per Modul</h3>
+
+    ${moduleRecap || '<p class="muted">Belum ada latihan modul yang diselesaikan.</p>'}
 
     <h3>Riwayat Nilai</h3>
 
