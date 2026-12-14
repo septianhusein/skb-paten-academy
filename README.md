@@ -1,2 +1,2 @@
 # skb-paten-academy
-Website belajar SKB Pemeriksa Paten
+Website belajarku untuk pem. paten
