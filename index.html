@@ -1168,6 +1168,7 @@ function chooseModuleAnswer(question,answer){
   });
 }
 
+
 function gradeModuleQuiz(){
   const questions=activeQuizQuestions;
 
@@ -1195,6 +1196,16 @@ function gradeModuleQuiz(){
   document.getElementById('score').innerHTML=
     `<h3>Nilai latihan: ${score}/${questions.length}</h3>
      <p>Persentase: ${Math.round(score/questions.length*100)}%</p>`;
+
+  saveQuizHistory(
+    'Latihan Modul '+String(activeModuleQuiz+1).padStart(2,'0'),
+    score,
+    questions.length
+  );
+
+  renderQuizHistory();
+
+  moduleAnswers={};
 }
 
 function resetModuleQuiz(){
