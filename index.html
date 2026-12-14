@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#102a43">
+<title>SKB Paten Academy</title>
+<style>
+:root{--navy:#102a43;--blue:#176b87;--teal:#2a9d8f;--ink:#203040;--muted:#657786;--paper:#f4f7fa;--line:#dce5ec;--white:#fff}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.6 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+header{background:linear-gradient(130deg,#102a43,#176b87);color:white;padding:30px 20px 24px}
+.wrap{max-width:1000px;margin:auto;padding:0 18px}.eyebrow{font-size:.78rem;letter-spacing:.12em;text-transform:uppercase;opacity:.8}
+h1{font-size:clamp(1.8rem,5vw,2.8rem);line-height:1.1;margin:.5rem 0}.sub{max-width:700px;color:#e2edf3}
+nav{display:flex;gap:8px;flex-wrap:wrap;margin-top:22px}
+button{font:inherit;cursor:pointer;border:0;border-radius:10px;padding:10px 15px;background:#e8f0f5;color:var(--navy);font-weight:650}
+nav button{background:#ffffff20;color:white;border:1px solid #ffffff40}nav button.active{background:white;color:var(--navy)}
+main{padding:25px 0 55px}.panel{background:white;border:1px solid var(--line);border-radius:16px;padding:22px;margin-bottom:18px;box-shadow:0 4px 16px #102a4308}
+h2{margin:.1rem 0 1rem;color:var(--navy)}h3{color:var(--navy);margin:1.2rem 0 .4rem}
+.muted{color:var(--muted)}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}
+.module{border:1px solid var(--line);border-radius:14px;padding:17px;background:white;display:flex;flex-direction:column;gap:9px}
+.module small{color:var(--muted)}.module button{margin-top:auto;background:var(--navy);color:white;text-align:left}
+.pill{display:inline-block;background:#e8f4f2;color:#176b60;border-radius:99px;padding:3px 9px;font-size:.75rem;font-weight:700}
+.progress{height:9px;background:#e7edf2;border-radius:99px;overflow:hidden}.progress span{display:block;height:100%;background:var(--teal);width:0}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:20px}.primary{background:var(--navy);color:white}.secondary{background:#e8f0f5}
+.question{padding:16px;border:1px solid var(--line);border-radius:12px;margin:14px 0}.option{display:block;width:100%;text-align:left;margin:8px 0;background:#f2f6f9;border:1px solid var(--line);font-weight:500}.option.selected{border-color:var(--blue);background:#e6f2f7}.feedback{margin-top:10px;padding:12px;border-radius:10px;background:#eef6f4}
+a{color:#176b87}footer{color:var(--muted);text-align:center;padding:25px;font-size:.85rem}
+.hidden{display:none!important}.crumb{font-size:.85rem;color:var(--muted);margin-bottom:10px}
+@media(max-width:560px){header{padding-top:24px}.panel{padding:17px}nav button{flex:1}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+<div class="eyebrow">Ruang belajar mandiri • Persiapan SKB</div>
+<h1>SKB Paten Academy</h1>
+<p class="sub">Belajar sistem paten Indonesia secara bertahap: pahami konsep, pelajari dasar hukum, diskusikan kasus, lalu uji pemahaman melalui latihan.</p>
+<nav aria-label="Navigasi utama">
+<button class="active" data-tab="home">Beranda</button><button data-tab="modules">Modul belajar</button><button data-tab="quiz">Latihan soal</button>
+</nav></div></header>
+<main class="wrap">
+<section id="home" class="view">
+<div class="panel"><span class="pill">Peta belajar</span><h2>Selamat datang!</h2>
+<p>Materi disusun mengikuti kisi-kisi SKB Pemeriksa Paten Ahli Pertama. Kita akan belajar dalam sesi kecil agar mudah dipahami dan didiskusikan.</p>
+<div class="muted">Progres belajar</div><div class="progress"><span id="progressbar"></span></div><p id="progresslabel" class="muted">0 dari 13 topik ditandai selesai</p>
+<div class="actions"><button class="primary" onclick="showTab('modules')">Mulai belajar</button><button class="secondary" onclick="showTab('quiz')">Kerjakan latihan</button></div></div>
+<div class="panel"><h2>Strategi belajar</h2><div class="grid">
+<div><h3>01 · Pahami</h3><p class="muted">Kenali istilah, prinsip, dan dasar hukum paten.</p></div>
+<div><h3>02 · Analisis</h3><p class="muted">Latih cara berpikir pemeriksa melalui contoh sederhana.</p></div>
+<div><h3>03 · Evaluasi</h3><p class="muted">Kerjakan soal dan pelajari alasan setiap jawaban.</p></div>
+</div></div></section>
+<section id="modules" class="view hidden"><div class="panel"><h2>Daftar modul</h2><p class="muted">Pilih topik untuk melihat sesi belajar. Materi akan dilengkapi bertahap dengan rujukan resmi.</p><div id="modulegrid" class="grid"></div></div></section>
+<section id="lesson" class="view hidden"><div class="panel"><div class="crumb"><a href="#" onclick="showTab('modules');return false">Modul belajar</a> / Sesi materi</div><div id="lessoncontent"></div><div class="actions"><button class="secondary" onclick="showTab('modules')">Kembali ke daftar modul</button><button class="primary" id="completeBtn">Tandai selesai</button></div></div></section>
+<section id="quiz" class="view hidden"><div class="panel"><h2>Latihan pemahaman · Modul 01</h2><p class="muted">Pilih satu jawaban. Setelah menjawab, baca pembahasannya.</p><div id="quizcontent"></div><div class="actions"><button class="primary" onclick="gradeQuiz()">Periksa jawaban</button><button class="secondary" onclick="resetQuiz()">Ulangi latihan</button></div><div id="score" aria-live="polite"></div></div></section>
+</main><footer>SKB Paten Academy · Materi belajar, bukan pengganti naskah peraturan resmi.</footer>
+<script>
+const topics=[
+"Sejarah, pengenalan, dan perjanjian internasional mengenai paten",
+"Paten dan kaitannya dengan kekayaan intelektual secara umum",
+"Definisi-definisi terkait sistem paten di Indonesia",
+"Lingkup perlindungan paten",
+"Permohonan paten",
+"Publikasi paten",
+"Pemeriksaan substantif",
+"Komisi banding dan permohonan banding",
+"Pengalihan hak, lisensi, dan paten sebagai objek jaminan fidusia",
+"Paten sederhana",
+"Biaya tahunan paten",
+"Penghapusan paten",
+"Penyelesaian sengketa"
+];
+const lessons=[{
+title:"Modul 01 · Sesi 1: Pengertian Kekayaan Intelektual",
+body:`<h2>Pengertian Kekayaan Intelektual (KI)</h2>
+<p>Kekayaan Intelektual adalah hak yang timbul dari hasil olah pikir manusia yang menghasilkan suatu produk atau proses yang berguna bagi kehidupan. Dalam sistem hukum, KI memberi pemegang hak kewenangan tertentu atas hasil intelektual tersebut sesuai jenis dan batas perlindungannya.</p>
+<h3>Mengapa KI dilindungi?</h3><ul><li>Memberikan kepastian hukum bagi pencipta atau inventor.</li><li>Mendorong kreativitas, inovasi, dan pengembangan teknologi.</li><li>Memberi kesempatan pemegang hak memperoleh manfaat ekonomi sesuai ketentuan.</li><li>Mendorong penyebaran pengetahuan melalui mekanisme publikasi dan lisensi.</li></ul>
+<h3>Kelompok KI secara umum</h3><ul><li><b>Hak Cipta:</b> melindungi karya di bidang ilmu pengetahuan, seni, dan sastra.</li><li><b>Kekayaan Industri:</b> antara lain paten, merek, desain industri, rahasia dagang, desain tata letak sirkuit terpadu, dan indikasi geografis.</li></ul>
+<h3>Hubungannya dengan paten</h3><p>Paten merupakan salah satu bentuk perlindungan KI di bidang teknologi. Paten tidak melindungi ide yang masih abstrak, melainkan invensi yang memenuhi persyaratan dan ketentuan peraturan perundang-undangan.</p>
+<div class="feedback"><b>Contoh sederhana:</b> rancangan mekanisme pengunci baru pada mesin dapat menjadi konteks invensi. Namun, apakah dapat dipatenkan harus diuji berdasarkan persyaratan hukum, bukan semata-mata karena terlihat baru bagi pembuatnya.</div>
+<h3>Catatan belajar</h3><p>Dalam sesi berikutnya, kita akan membedakan invensi, inventor, pemegang paten, dan hak eksklusif. Saat mempelajari KI, selalu pisahkan pengertian umum dari rumusan definisi yang ditetapkan undang-undang.</p>
+<h3>Rujukan resmi untuk ditelaah</h3><ul><li><a href="https://www.dgip.go.id/" target="_blank" rel="noopener">Direktorat Jenderal Kekayaan Intelektual (DJKI)</a></li><li><a href="https://peraturan.bpk.go.id/" target="_blank" rel="noopener">Database Peraturan BPK</a> — telusuri UU Paten dan perubahannya.</li><li><a href="https://www.wipo.int/about-ip/en/" target="_blank" rel="noopener">WIPO — What is Intellectual Property?</a></li></ul>`
+}];
+let completed=JSON.parse(localStorage.getItem('skbCompleted')||'[]'),currentLesson=0;
+function showTab(id){document.querySelectorAll('.view').forEach(x=>x.classList.add('hidden'));document.getElementById(id).classList.remove('hidden');document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('active',b.dataset.tab===id));window.scrollTo({top:0,behavior:'smooth'});updateProgress()}
+document.querySelectorAll('nav button').forEach(b=>b.addEventListener('click',()=>showTab(b.dataset.tab)));
+function renderModules(){document.getElementById('modulegrid').innerHTML=topics.map((t,i)=>`<article class="module"><small>TOPIK ${String(i+1).padStart(2,'0')}</small><strong>${t}</strong><span class="muted">${completed.includes(i)?'✓ Selesai':'Belum dipelajari'}</span><button onclick="openLesson(${i})">${i===0?'Buka sesi 1':'Lihat topik'}</button></article>`).join('')}
+function openLesson(i){if(i!==0){document.getElementById('lessoncontent').innerHTML=`<h2>${topics[i]}</h2><p>Materi topik ini sedang disiapkan. Kita akan mengisinya dengan pembahasan bertahap dan sumber resmi sebelum digunakan untuk belajar.</p>`;document.getElementById('completeBtn').style.display='none'}else{document.getElementById('lessoncontent').innerHTML=lessons[0].body;document.getElementById('completeBtn').style.display='inline-block'}currentLesson=i;showTab('lesson')}
+document.getElementById('completeBtn').addEventListener('click',()=>{if(!completed.includes(currentLesson))completed.push(currentLesson);localStorage.setItem('skbCompleted',JSON.stringify(completed));renderModules();updateProgress();document.getElementById('completeBtn').textContent='✓ Sudah ditandai selesai'});
+function updateProgress(){document.getElementById('progressbar').style.width=(completed.length/13*100)+'%';document.getElementById('progresslabel').textContent=completed.length+' dari 13 topik ditandai selesai'}
+const qs=[
+{q:"Apa yang menjadi dasar utama perlindungan Kekayaan Intelektual?",o:["Semata-mata benda fisik yang dimiliki","Hasil olah pikir manusia yang memenuhi ketentuan perlindungan","Setiap gagasan yang pernah disampaikan","Semua informasi yang beredar di internet"],a:1,e:"KI berkaitan dengan hasil olah pikir manusia. Namun, setiap jenis KI memiliki objek, syarat, dan ruang lingkup perlindungan yang berbeda."},
+{q:"Paten termasuk ke dalam kelompok KI yang terutama berkaitan dengan…",o:["Teknologi dan invensi","Karya musik saja","Identitas dagang saja","Rahasia pribadi"],a:0,e:"Paten merupakan perlindungan KI di bidang teknologi atas invensi yang memenuhi persyaratan hukum."},
+{q:"Apakah semua ide otomatis dapat memperoleh paten?",o:["Ya, semua ide otomatis dilindungi","Ya, jika disimpan dalam catatan pribadi","Tidak, harus diwujudkan sebagai invensi dan memenuhi persyaratan paten","Tidak, karena paten hanya untuk perusahaan"],a:2,e:"Ide abstrak saja tidak otomatis menjadi objek paten. Invensi harus dinilai berdasarkan persyaratan yang ditentukan undang-undang."},
+{q:"Salah satu tujuan perlindungan KI adalah…",o:["Menghambat seluruh penyebaran pengetahuan","Mendorong kreativitas dan inovasi","Menghapus persaingan usaha","Memberi hak tanpa batas waktu untuk semua karya"],a:1,e:"Perlindungan KI dirancang untuk memberi kepastian hak sekaligus mendorong kreativitas, inovasi, dan manfaat sosial."},
+{q:"Dalam belajar hukum paten, rumusan definisi yang mengikat harus dirujuk pada…",o:["Unggahan media sosial","Pendapat tanpa sumber","Peraturan perundang-undangan resmi","Iklan layanan"],a:2,e:"Untuk persiapan pemeriksaan paten, gunakan naskah peraturan resmi sebagai rujukan utama; penjelasan lain membantu memahami konteks."}
+];
+function renderQuiz(){document.getElementById('quizcontent').innerHTML=qs.map((q,i)=>`<div class="question"><b>${i+1}. ${q.q}</b>${q.o.map((o,j)=>`<button class="option" data-q="${i}" data-a="${j}" onclick="choose(${i},${j})">${String.fromCharCode(65+j)}. ${o}</button>`).join('')}<div id="fb${i}"></div></div>`).join('')}
+let answers={};function choose(q,a){answers[q]=a;document.querySelectorAll(`[data-q="${q}"]`).forEach(b=>b.classList.toggle('selected',Number(b.dataset.a)===a));document.getElementById('fb'+q).innerHTML=''}
+function gradeQuiz(){let score=0;qs.forEach((q,i)=>{let ok=answers[i]===q.a;if(ok)score++;document.getElementById('fb'+i).innerHTML=`<div class="feedback">${ok?'Benar.':'Belum tepat.'} ${q.e}</div>`});document.getElementById('score').innerHTML=`<h3>Nilai latihan: ${score}/${qs.length}</h3>`}
+function resetQuiz(){answers={};renderQuiz();document.getElementById('score').innerHTML=''}
+renderModules();renderQuiz();updateProgress();
+</script></body></html>
