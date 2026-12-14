@@ -776,11 +776,34 @@ const sessionLibrary = topics.map((topic, i) => ({
   sessions: lessons[i] ? [lessons[i]] : []
 }));
 
+
 let completed=JSON.parse(localStorage.getItem('skbCompleted')||'[]'),
     completedSessions=JSON.parse(localStorage.getItem('skbCompletedSessions')||'[]'),
     currentLesson=0,
     currentSessionKey='';
-function showTab(id){document.querySelectorAll('.view').forEach(x=>x.classList.add('hidden'));document.getElementById(id).classList.remove('hidden');document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('active',b.dataset.tab===id));window.scrollTo({top:0,behavior:'smooth'});updateProgress()}
+
+let savedNavigation=JSON.parse(localStorage.getItem('skbLastPage')||'null')||{
+  tab:'home',
+  mode:'list',
+  topic:0,
+  session:0
+};
+
+function saveNavigation(){
+  localStorage.setItem('skbLastPage',JSON.stringify(savedNavigation));
+}
+
+function showTab(id){
+  savedNavigation.tab=id;
+  savedNavigation.mode='list';
+  saveNavigation();
+
+  document.querySelectorAll('.view').forEach(x=>x.classList.add('hidden'));
+  document.getElementById(id).classList.remove('hidden');
+  document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('active',b.dataset.tab===id));
+  window.scrollTo({top:0,behavior:'smooth'});
+  updateProgress();
+}
 document.querySelectorAll('nav button').forEach(b=>b.addEventListener('click',()=>showTab(b.dataset.tab)));
 
 
