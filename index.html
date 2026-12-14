@@ -1856,7 +1856,12 @@ function gradeQuiz(){
   saveQuizHistory('Latihan Umum',score,shuffledGeneralQuestions.length);
   renderQuizHistory();
 }
-function resetQuiz(){answers={};renderQuiz();document.getElementById('score').innerHTML=''}
+function resetQuiz(){
+  answers={};
+  prepareGeneralQuiz();
+  renderQuiz();
+  document.getElementById('score').innerHTML='';
+}
 
 renderModules();
 renderQuiz();
