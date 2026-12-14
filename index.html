@@ -1519,7 +1519,7 @@ function gradeQuiz(){
 
     document.getElementById('fb'+i).innerHTML=`
       <div class="feedback">
-        ${ok?'Benar.':'Belum tepat.'} ${q.e}
+        ${answers[i]===undefined?'Tidak dijawab.':ok?'Benar.':'Belum tepat.'} ${q.e}
       </div>
     `;
   });
