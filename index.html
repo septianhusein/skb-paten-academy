@@ -1842,7 +1842,12 @@ if(savedNavigation.tab==='lesson'){
   moduleQuizzes[savedNavigation.topic]
 ){
   openModuleQuiz(savedNavigation.topic);
-}else if(['home','modules','quiz'].includes(savedNavigation.tab)){
+}else if(
+  savedNavigation.tab==='quiz' &&
+  savedNavigation.mode==='generalQuiz'
+){
+  openGeneralQuiz();
+}else if(['home','modules'].includes(savedNavigation.tab)){
   showTab(savedNavigation.tab);
 }else{
   showTab('home');
