@@ -1287,24 +1287,20 @@ function chooseModuleAnswer(question,answer){
 }
 
 
+
 function gradeModuleQuiz(){
   const questions=activeQuizQuestions;
-
-  if(Object.keys(moduleAnswers).length!==questions.length){
-    document.getElementById('score').innerHTML=
-      '<p class="feedback">Masih ada soal yang belum dijawab. Lengkapi semua jawaban dulu, ya!</p>';
-    return;
-  }
-
   let score=0;
 
   questions.forEach((q,i)=>{
+    const answered=moduleAnswers[i]!==undefined;
     const correct=moduleAnswers[i]===q.a;
+
     if(correct) score++;
 
     document.getElementById('module-feedback-'+i).innerHTML=`
       <div class="feedback">
-        <b>${correct?'Benar!':'Belum tepat.'}</b>
+        <b>${!answered?'Tidak dijawab.':correct?'Benar!':'Belum tepat.'}</b>
         <p>Jawaban benar: ${String.fromCharCode(65+q.a)}.</p>
         ${q.e}
       </div>
@@ -1322,7 +1318,6 @@ function gradeModuleQuiz(){
   );
 
   renderQuizHistory();
-
   moduleAnswers={};
 }
 
