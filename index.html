@@ -1834,7 +1834,7 @@ let answers={};function choose(q,a){answers[q]=a;document.querySelectorAll(`[dat
 function gradeQuiz(){
   let score=0;
 
-  qs.forEach((q,i)=>{
+  shuffledGeneralQuestions.forEach((q,i)=>{
     const ok=answers[i]===q.a;
 
     if(ok) score++;
@@ -1847,11 +1847,11 @@ function gradeQuiz(){
   });
 
   document.getElementById('score').innerHTML=`
-    <h3>Nilai latihan: ${score}/${qs.length}</h3>
-    <p>Persentase: ${Math.round(score/qs.length*100)}%</p>
+    <h3>Nilai latihan: ${score}/${shuffledGeneralQuestions.length}</h3>
+    <p>Persentase: ${Math.round(score/shuffledGeneralQuestions.length*100)}%</p>
   `;
 
-  saveQuizHistory('Latihan Umum',score,qs.length);
+  saveQuizHistory('Latihan Umum',score,shuffledGeneralQuestions.length);
   renderQuizHistory();
 }
 function resetQuiz(){answers={};renderQuiz();document.getElementById('score').innerHTML=''}
