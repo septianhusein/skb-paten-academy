@@ -67,17 +67,95 @@ const topics=[
 "Penghapusan paten",
 "Penyelesaian sengketa"
 ];
-const lessons=[{
-title:"Modul 01 · Sesi 1: Pengertian Kekayaan Intelektual",
-body:`<h2>Pengertian Kekayaan Intelektual (KI)</h2>
-<p>Kekayaan Intelektual adalah hak yang timbul dari hasil olah pikir manusia yang menghasilkan suatu produk atau proses yang berguna bagi kehidupan. Dalam sistem hukum, KI memberi pemegang hak kewenangan tertentu atas hasil intelektual tersebut sesuai jenis dan batas perlindungannya.</p>
-<h3>Mengapa KI dilindungi?</h3><ul><li>Memberikan kepastian hukum bagi pencipta atau inventor.</li><li>Mendorong kreativitas, inovasi, dan pengembangan teknologi.</li><li>Memberi kesempatan pemegang hak memperoleh manfaat ekonomi sesuai ketentuan.</li><li>Mendorong penyebaran pengetahuan melalui mekanisme publikasi dan lisensi.</li></ul>
-<h3>Kelompok KI secara umum</h3><ul><li><b>Hak Cipta:</b> melindungi karya di bidang ilmu pengetahuan, seni, dan sastra.</li><li><b>Kekayaan Industri:</b> antara lain paten, merek, desain industri, rahasia dagang, desain tata letak sirkuit terpadu, dan indikasi geografis.</li></ul>
-<h3>Hubungannya dengan paten</h3><p>Paten merupakan salah satu bentuk perlindungan KI di bidang teknologi. Paten tidak melindungi ide yang masih abstrak, melainkan invensi yang memenuhi persyaratan dan ketentuan peraturan perundang-undangan.</p>
-<div class="feedback"><b>Contoh sederhana:</b> rancangan mekanisme pengunci baru pada mesin dapat menjadi konteks invensi. Namun, apakah dapat dipatenkan harus diuji berdasarkan persyaratan hukum, bukan semata-mata karena terlihat baru bagi pembuatnya.</div>
-<h3>Catatan belajar</h3><p>Dalam sesi berikutnya, kita akan membedakan invensi, inventor, pemegang paten, dan hak eksklusif. Saat mempelajari KI, selalu pisahkan pengertian umum dari rumusan definisi yang ditetapkan undang-undang.</p>
-<h3>Rujukan resmi untuk ditelaah</h3><ul><li><a href="https://www.dgip.go.id/" target="_blank" rel="noopener">Direktorat Jenderal Kekayaan Intelektual (DJKI)</a></li><li><a href="https://peraturan.bpk.go.id/" target="_blank" rel="noopener">Database Peraturan BPK</a> — telusuri UU Paten dan perubahannya.</li><li><a href="https://www.wipo.int/about-ip/en/" target="_blank" rel="noopener">WIPO — What is Intellectual Property?</a></li></ul>`
-}];
+
+const lessons=[
+{
+title:"Modul 01 · Sesi 1: Sejarah, Pengenalan, dan Perjanjian Internasional tentang Paten",
+body:`
+<h2>1. Apa itu paten?</h2>
+<p>Paten adalah hak eksklusif yang diberikan oleh negara kepada inventor atas invensinya di bidang teknologi untuk jangka waktu tertentu, untuk melaksanakan sendiri invensi tersebut atau memberikan persetujuan kepada pihak lain untuk melaksanakannya.</p>
+<p><b>Dasar hukum:</b> Pasal 1 angka 1 UU Nomor 13 Tahun 2016 tentang Paten sebagaimana telah diubah, terakhir dengan UU Nomor 65 Tahun 2024.</p>
+
+<h3>2. Mengapa sistem paten diperlukan?</h3>
+<ul>
+<li>Memberikan perlindungan hukum kepada inventor.</li>
+<li>Mendorong kegiatan penelitian dan pengembangan teknologi.</li>
+<li>Memberikan kesempatan memperoleh manfaat ekonomi dari invensi.</li>
+<li>Mendorong pengungkapan informasi teknologi kepada publik melalui dokumen paten.</li>
+</ul>
+<p>Perlu diingat: hak paten bukan berarti inventor bebas menggunakan invensinya tanpa batas. Pelaksanaannya tetap harus memperhatikan peraturan lain yang berlaku.</p>
+
+<h3>3. Sejarah perkembangan paten di Indonesia</h3>
+<p>Menurut catatan sejarah DJKI, perkembangan perlindungan kekayaan intelektual di Indonesia telah dimulai sejak masa kolonial.</p>
+<ul>
+<li><b>1844:</b> Pemerintah kolonial Belanda memperkenalkan peraturan perlindungan kekayaan intelektual.</li>
+<li><b>1910:</b> Diberlakukan Undang-Undang Paten pada masa Hindia Belanda.</li>
+<li><b>1989:</b> Indonesia membentuk UU Nomor 6 Tahun 1989 tentang Paten.</li>
+<li><b>2001:</b> UU Nomor 14 Tahun 2001 tentang Paten menggantikan aturan sebelumnya.</li>
+<li><b>2016:</b> Dibentuk UU Nomor 13 Tahun 2016 tentang Paten, yang mencabut UU Nomor 14 Tahun 2001.</li>
+<li><b>2023:</b> Ketentuan UU Paten mengalami perubahan melalui UU Nomor 6 Tahun 2023.</li>
+<li><b>2024:</b> Terbit UU Nomor 65 Tahun 2024 sebagai perubahan ketiga atas UU Nomor 13 Tahun 2016.</li>
+</ul>
+<p><i>Catatan:</i> Tahun-tahun tersebut merupakan garis besar perkembangan regulasi, bukan daftar lengkap seluruh perubahan hukum paten.</p>
+
+<h3>4. Perjanjian internasional yang perlu dipahami</h3>
+
+<h3>A. Paris Convention (1883)</h3>
+<p>Paris Convention merupakan salah satu perjanjian internasional penting dalam perlindungan kekayaan industri, termasuk paten.</p>
+<p>Prinsip pentingnya antara lain:</p>
+<ul>
+<li><b>National Treatment:</b> negara anggota memberikan perlakuan kepada warga negara anggota lainnya sebagaimana perlakuan kepada warga negaranya sendiri dalam perlindungan kekayaan industri, sesuai ketentuan konvensi.</li>
+<li><b>Right of Priority:</b> pemohon dapat menggunakan tanggal permohonan pertama di negara anggota sebagai dasar hak prioritas ketika mengajukan permohonan berikutnya di negara anggota lain, sepanjang memenuhi persyaratan dan jangka waktu konvensi.</li>
+<li><b>Independence of Patents:</b> paten yang diberikan di masing-masing negara pada prinsipnya berdiri sendiri.</li>
+</ul>
+
+<div class="feedback"><b>Contoh:</b> seseorang mengajukan permohonan paten pertama kali di negara A. Ia kemudian ingin mengajukan permohonan di negara B. Hak prioritas dapat membantunya mempertahankan tanggal permohonan pertama sebagai tanggal prioritas, jika persyaratannya terpenuhi.</div>
+
+<h3>B. Patent Cooperation Treaty (PCT) 1970</h3>
+<p>PCT menyediakan sistem pengajuan permohonan paten internasional. Melalui satu permohonan internasional, pemohon dapat mengupayakan perlindungan di sejumlah negara anggota PCT.</p>
+<p><b>Hal yang sering menjadi jebakan soal:</b> PCT tidak memberikan satu paten yang otomatis berlaku di seluruh dunia. Keputusan pemberian paten tetap berada pada kantor paten nasional atau regional pada tahap yang relevan.</p>
+
+<h3>C. TRIPS Agreement</h3>
+<p>TRIPS merupakan perjanjian mengenai aspek-aspek perdagangan dari hak kekayaan intelektual dalam kerangka WTO.</p>
+<p>TRIPS menetapkan standar minimum perlindungan KI yang harus dipenuhi anggota WTO, termasuk ketentuan mengenai paten. Tujuannya berkaitan dengan perlindungan KI dan perdagangan internasional.</p>
+
+<h3>5. Perbedaan ketiga instrumen tersebut</h3>
+<table style="width:100%;border-collapse:collapse">
+<tr><th style="text-align:left;border-bottom:1px solid #ccc;padding:8px">Instrumen</th><th style="text-align:left;border-bottom:1px solid #ccc;padding:8px">Fokus utama</th></tr>
+<tr><td style="padding:8px;border-bottom:1px solid #eee">Paris Convention</td><td style="padding:8px;border-bottom:1px solid #eee">Prinsip perlindungan kekayaan industri dan hak prioritas.</td></tr>
+<tr><td style="padding:8px;border-bottom:1px solid #eee">PCT</td><td style="padding:8px;border-bottom:1px solid #eee">Sistem pengajuan permohonan paten internasional.</td></tr>
+<tr><td style="padding:8px">TRIPS</td><td style="padding:8px">Standar minimum perlindungan KI dalam kerangka WTO.</td></tr>
+</table>
+
+<h3>6. Contoh penerapan dalam dunia teknologi</h3>
+<p>Bayangkan seorang engineer menemukan metode baru untuk mengurangi getaran pada mesin produksi.</p>
+<p>Jika metode tersebut memenuhi persyaratan paten, inventor dapat mempertimbangkan pengajuan permohonan paten. Jika ingin mencari perlindungan di beberapa negara, sistem PCT dapat menjadi salah satu jalur pengajuan internasional.</p>
+<p>Namun, permohonan tetap akan dinilai berdasarkan ketentuan yang berlaku di masing-masing negara atau kawasan tujuan.</p>
+
+<h3>7. Ringkasan yang perlu diingat</h3>
+<ul>
+<li>Paten merupakan hak eksklusif dari negara atas invensi di bidang teknologi.</li>
+<li>Paris Convention berkaitan dengan prinsip perlindungan kekayaan industri dan hak prioritas.</li>
+<li>PCT memfasilitasi pengajuan permohonan paten internasional, bukan memberikan paten dunia.</li>
+<li>TRIPS menetapkan standar minimum perlindungan KI dalam kerangka WTO.</li>
+<li>Dasar hukum utama paten Indonesia adalah UU Nomor 13 Tahun 2016 beserta perubahannya.</li>
+</ul>
+
+<h3>8. Sumber resmi untuk belajar lebih lanjut</h3>
+<ul>
+<li><a href="https://dgip.go.id/index.php/tentang-djki/sejarah-djki" target="_blank" rel="noopener">DJKI — Sejarah perkembangan perlindungan KI</a></li>
+<li><a href="https://peraturan.bpk.go.id/Details/37536/uu-no-13-tahun-2016" target="_blank" rel="noopener">UU Nomor 13 Tahun 2016 — Database Peraturan BPK</a></li>
+<li><a href="https://peraturan.bpk.go.id/Details/306515/uu-no-65-tahun-2024" target="_blank" rel="noopener">UU Nomor 65 Tahun 2024 — Database Peraturan BPK</a></li>
+<li><a href="https://www.wipo.int/en/web/patent-law/treaties" target="_blank" rel="noopener">WIPO — Perjanjian internasional terkait paten</a></li>
+<li><a href="https://www.wipo.int/en/web/pct-system/treaty/about" target="_blank" rel="noopener">WIPO — Penjelasan Patent Cooperation Treaty</a></li>
+</ul>
+
+<h3>9. Pertanyaan diskusi</h3>
+<p><b>Menurut kamu, mengapa PCT tidak langsung memberikan satu paten yang berlaku di seluruh dunia, tetapi tetap membutuhkan proses pada negara tujuan?</b></p>
+<p>Coba pikirkan hubungan antara kedaulatan negara, sistem hukum nasional, dan kewenangan kantor paten.</p>
+`
+}
+];
 let completed=JSON.parse(localStorage.getItem('skbCompleted')||'[]'),currentLesson=0;
 function showTab(id){document.querySelectorAll('.view').forEach(x=>x.classList.add('hidden'));document.getElementById(id).classList.remove('hidden');document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('active',b.dataset.tab===id));window.scrollTo({top:0,behavior:'smooth'});updateProgress()}
 document.querySelectorAll('nav button').forEach(b=>b.addEventListener('click',()=>showTab(b.dataset.tab)));
