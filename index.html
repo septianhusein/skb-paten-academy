@@ -1414,8 +1414,6 @@ function saveQuizHistory(name,score,total){
   localStorage.setItem('skbQuizHistory',JSON.stringify(history));
 }
 
-
-
 function renderQuiz(){
   document.getElementById('quizcontent').innerHTML=
     shuffledGeneralQuestions.map((q,i)=>`
@@ -1830,7 +1828,6 @@ function prepareGeneralQuiz(){
     })
   );
 }
-function renderQuiz(){document.getElementById('quizcontent').innerHTML=qs.map((q,i)=>`<div class="question"><b>${i+1}. ${q.q}</b>${q.o.map((o,j)=>`<button class="option" data-q="${i}" data-a="${j}" onclick="choose(${i},${j})">${String.fromCharCode(65+j)}. ${o}</button>`).join('')}<div id="fb${i}"></div></div>`).join('')}
 let answers={};function choose(q,a){answers[q]=a;document.querySelectorAll(`[data-q="${q}"]`).forEach(b=>b.classList.toggle('selected',Number(b.dataset.a)===a));document.getElementById('fb'+q).innerHTML=''}
 
 function gradeQuiz(){
