@@ -1056,6 +1056,7 @@ function saveQuizHistory(name,score,total){
   localStorage.setItem('skbQuizHistory',JSON.stringify(history));
 }
 
+
 function renderQuizHistory(){
   const container=document.getElementById('quizhistorycontent');
   if(!container) return;
@@ -1066,6 +1067,28 @@ function renderQuizHistory(){
     container.innerHTML='<p class="muted">Belum ada riwayat latihan. Selesaikan kuis untuk melihat hasilmu di sini.</p>';
     return;
   }
+
+  const totalAttempts=history.length;
+  const highestScore=Math.max(...history.map(item=>item.percentage));
+
+  container.innerHTML=`
+    <div class="panel">
+      <h3>Rekap Belajar</h3>
+      <p>Total latihan dikerjakan: <b>${totalAttempts} kali</b></p>
+      <p>Nilai tertinggi: <b>${highestScore}%</b></p>
+    </div>
+
+    <h3>Riwayat Nilai</h3>
+
+    ${history.map(item=>`
+      <div class="panel">
+        <b>${item.name}</b>
+        <p>Nilai: ${item.score}/${item.total} (${item.percentage}%)</p>
+        <small class="muted">${item.date}</small>
+      </div>
+    `).join('')}
+  `;
+}
 
   container.innerHTML=history.map(item=>`
     <div class="panel">
