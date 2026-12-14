@@ -1002,6 +1002,101 @@ const moduleQuizzes = {
     }
   ]
 };
+
+let activeModuleQuiz=null;
+let moduleAnswers={};
+
+function openModuleQuiz(index){
+  if(!moduleQuizzes[index]) return;
+
+  activeModuleQuiz=index;
+  moduleAnswers={};
+
+  document.querySelector('#quiz h2').textContent=
+    'Latihan Soal · '+topics[index];
+
+  document.querySelector('#quiz p').textContent=
+    'Pilih satu jawaban yang paling tepat. Setiap soal memiliki 5 pilihan A–E.';
+
+  renderModuleQuiz();
+
+  document.querySelector('#quiz .actions .primary').onclick=
+    gradeModuleQuiz;
+
+  document.querySelector('#quiz .actions .secondary').onclick=
+    resetModuleQuiz;
+
+  showTab('quiz');
+}
+
+function renderModuleQuiz(){
+  const questions=moduleQuizzes[activeModuleQuiz];
+
+  document.getElementById('quizcontent').innerHTML=
+    questions.map((q,i)=>`
+      <div class="question">
+        <b>${i+1}. ${q.q}</b>
+        ${q.o.map((option,j)=>`
+          <button class="option"
+            data-module-q="${i}"
+            data-module-a="${j}"
+            onclick="chooseModuleAnswer(${i},${j})">
+            ${String.fromCharCode(65+j)}. ${option}
+          </button>
+        `).join('')}
+        <div id="module-feedback-${i}"></div>
+      </div>
+    `).join('');
+
+  document.getElementById('score').innerHTML='';
+}
+
+function chooseModuleAnswer(question,answer){
+  moduleAnswers[question]=answer;
+
+  document.querySelectorAll(
+    `[data-module-q="${question}"]`
+  ).forEach(button=>{
+    button.classList.toggle(
+      'selected',
+      Number(button.dataset.moduleA)===answer
+    );
+  });
+}
+
+function gradeModuleQuiz(){
+  const questions=moduleQuizzes[activeModuleQuiz];
+
+  if(Object.keys(moduleAnswers).length!==questions.length){
+    document.getElementById('score').innerHTML=
+      '<p class="feedback">Masih ada soal yang belum dijawab. Lengkapi semua jawaban dulu, ya!</p>';
+    return;
+  }
+
+  let score=0;
+
+  questions.forEach((q,i)=>{
+    const correct=moduleAnswers[i]===q.a;
+    if(correct) score++;
+
+    document.getElementById('module-feedback-'+i).innerHTML=`
+      <div class="feedback">
+        <b>${correct?'Benar!':'Belum tepat.'}</b>
+        <p>Jawaban benar: ${String.fromCharCode(65+q.a)}.</p>
+        ${q.e}
+      </div>
+    `;
+  });
+
+  document.getElementById('score').innerHTML=
+    `<h3>Nilai latihan: ${score}/${questions.length}</h3>
+     <p>Persentase: ${Math.round(score/questions.length*100)}%</p>`;
+}
+
+function resetModuleQuiz(){
+  moduleAnswers={};
+  renderModuleQuiz();
+}
 const qs=[
 {
 q:"Apa tujuan utama sistem paten?",
