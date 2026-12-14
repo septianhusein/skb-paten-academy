@@ -231,25 +231,38 @@ const sessionLibrary = topics.map((topic, i) => ({
   sessions: lessons[i] ? [lessons[i]] : []
 }));
 
-let completed=JSON.parse(localStorage.getItem('skbCompleted')||'[]'),currentLesson=0;
+let completed=JSON.parse(localStorage.getItem('skbCompleted')||'[]'),
+    completedSessions=JSON.parse(localStorage.getItem('skbCompletedSessions')||'[]'),
+    currentLesson=0,
+    currentSessionKey='';
 function showTab(id){document.querySelectorAll('.view').forEach(x=>x.classList.add('hidden'));document.getElementById(id).classList.remove('hidden');document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('active',b.dataset.tab===id));window.scrollTo({top:0,behavior:'smooth'});updateProgress()}
 document.querySelectorAll('nav button').forEach(b=>b.addEventListener('click',()=>showTab(b.dataset.tab)));
 
+
 function renderModules(){
   document.getElementById('modulegrid').innerHTML =
-    sessionLibrary.map((item,i)=>`
-      <article class="module">
-        <small>TOPIK ${String(i+1).padStart(2,'0')}</small>
-        <strong>${item.topic}</strong>
-        <span class="muted">
-          ${item.sessions.length} sesi tersedia
-          ${completed.includes(i)?' · ✓ Topik selesai':''}
-        </span>
-        <button onclick="openLesson(${i})">
-          ${item.sessions.length?'Buka materi':'Lihat topik'}
-        </button>
-      </article>
-    `).join('');
+    sessionLibrary.map((item,i)=>{
+      const total=item.sessions.length;
+      const done=item.sessions.filter(
+        (session,j)=>completedSessions.includes(i+'-'+j)
+      ).length;
+
+      return `
+        <article class="module">
+          <small>TOPIK ${String(i+1).padStart(2,'0')}</small>
+          <strong>${item.topic}</strong>
+          <span class="muted">
+            ${done} dari ${total} sesi selesai
+            ${total>0 && done===total?' · ✓ Topik selesai':''}
+          </span>
+          <button onclick="openLesson(${i})">
+            ${total?'Buka materi':'Lihat topik'}
+          </button>
+        </article>
+      `;
+    }).join('');
+
+  updateProgress();
 }
 
 function openLesson(i){
@@ -270,15 +283,23 @@ function openLesson(i){
       <h2>${item.topic}</h2>
       <p class="muted">Pilih sesi yang ingin kamu pelajari.</p>
       <div class="grid">
-        ${item.sessions.map((session,j)=>`
-          <article class="module">
-            <small>SESI ${j+1}</small>
-            <strong>${session.title}</strong>
-            <button onclick="openSession(${i},${j})">
-              Mulai sesi
-            </button>
-          </article>
-        `).join('')}
+        ${item.sessions.map((session,j)=>{
+          const key=i+'-'+j;
+          const done=completedSessions.includes(key);
+
+          return `
+            <article class="module">
+              <small>SESI ${j+1}</small>
+              <strong>${session.title}</strong>
+              <span class="muted">
+                ${done?'✓ Sudah selesai':'Belum selesai'}
+              </span>
+              <button onclick="openSession(${i},${j})">
+                ${done?'Pelajari kembali':'Mulai sesi'}
+              </button>
+            </article>
+          `;
+        }).join('')}
       </div>
     `;
   }
@@ -288,38 +309,58 @@ function openLesson(i){
 
 function openSession(topicIndex,sessionIndex){
   currentLesson=topicIndex;
+  currentSessionKey=topicIndex+'-'+sessionIndex;
 
   const session=sessionLibrary[topicIndex].sessions[sessionIndex];
+  const done=completedSessions.includes(currentSessionKey);
 
   document.getElementById('lessoncontent').innerHTML=`
+    <button onclick="openLesson(${topicIndex})">
+      ← Kembali ke daftar sesi
+    </button>
     <div class="crumb">${sessionLibrary[topicIndex].topic}</div>
     ${session.body}
   `;
 
   const btn=document.getElementById('completeBtn');
   btn.style.display='inline-block';
-  btn.textContent=completed.includes(topicIndex)
-    ?'✓ Topik sudah ditandai selesai'
-    :'Tandai topik selesai';
+  btn.textContent=done
+    ?'✓ Sesi sudah selesai'
+    :'Tandai sesi selesai';
 
-  btn.onclick=markLessonComplete;
+  btn.onclick=markSessionComplete;
+
   window.scrollTo({top:0,behavior:'smooth'});
 }
 
-function markLessonComplete(){
-  if(!completed.includes(currentLesson)){
-    completed.push(currentLesson);
-    localStorage.setItem('skbCompleted',JSON.stringify(completed));
+function markSessionComplete(){
+  if(!completedSessions.includes(currentSessionKey)){
+    completedSessions.push(currentSessionKey);
+
+    localStorage.setItem(
+      'skbCompletedSessions',
+      JSON.stringify(completedSessions)
+    );
   }
 
   updateProgress();
   renderModules();
 
-  const btn=document.getElementById('completeBtn');
-  btn.textContent='✓ Topik sudah ditandai selesai';
+  document.getElementById('completeBtn').textContent='✓ Sesi sudah selesai';
 }
 
-function updateProgress(){document.getElementById('progressbar').style.width=(completed.length/13*100)+'%';document.getElementById('progresslabel').textContent=completed.length+' dari 13 topik ditandai selesai'}
+function updateProgress(){
+  const total=sessionLibrary.reduce(
+    (sum,item)=>sum+item.sessions.length,0
+  );
+
+  const done=completedSessions.length;
+  const percentage=total>0?(done/total)*100:0;
+
+  document.getElementById('progressbar').style.width=percentage+'%';
+  document.getElementById('progresslabel').textContent=
+    done+' dari '+total+' sesi selesai';
+}
 
 const qs=[
 {
