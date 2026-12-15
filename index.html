@@ -2399,6 +2399,24 @@ const sessionLibrary = topics.map((topic, i) => ({
 // FITUR PENCARIAN SELURUH MATERI
 const materialSearchInput = document.getElementById('materialSearch');
 const materialSearchResults = document.getElementById('materialSearchResults');
+const searchPopover = document.querySelector('.search-popover');
+const searchTrigger = document.querySelector('.search-trigger');
+
+searchTrigger.addEventListener('click', function(){
+  searchPopover.classList.toggle('is-open');
+
+  if(searchPopover.classList.contains('is-open')){
+    materialSearchInput.focus();
+  } else {
+    materialSearchInput.blur();
+  }
+});
+
+document.addEventListener('click', function(event){
+  if(!searchPopover.contains(event.target)){
+    searchPopover.classList.remove('is-open');
+  }
+});
 
 materialSearchInput.addEventListener('input', function(){
   const keyword = this.value.trim().toLowerCase();
