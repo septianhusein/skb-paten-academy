@@ -109,17 +109,22 @@ tbody tr:hover{
 <div class="eyebrow">Ruang belajar mandiri • Persiapan SKB</div>
 <h1>SKB Paten Academy</h1>
 <p class="sub">Belajar sistem paten Indonesia secara bertahap: pahami konsep, pelajari dasar hukum, diskusikan kasus, lalu uji pemahaman melalui latihan.</p>
-<div class="panel" style="margin-top:18px;color:#203040;">
-  <h2>🔎 Cari Materi</h2>
-  <p class="muted">Temukan istilah, pembahasan, atau materi dari seluruh modul SKB Paten.</p>
-  <input
-    type="text"
-    id="materialSearch"
-    placeholder="Contoh: kebaruan, prior art, lisensi paten..."
-    autocomplete="off"
-    style="width:100%;padding:13px;border:1px solid #dce5ec;border-radius:10px;font:inherit;"
-  >
-  <div id="materialSearchResults"></div>
+<div class="search-popover">
+  <button type="button" class="search-trigger" aria-label="Cari materi">🔎</button>
+
+  <div class="search-popup">
+    <h2>Cari Materi</h2>
+    <p class="muted">Temukan pembahasan dari seluruh modul SKB Paten.</p>
+
+    <input
+      type="text"
+      id="materialSearch"
+      placeholder="Contoh: kebaruan, prior art..."
+      autocomplete="off"
+      style="width:100%;padding:13px;border:1px solid #dce5ec;border-radius:10px;font:inherit;"
+    >
+    <div id="materialSearchResults"></div>
+  </div>
 </div>
   <nav aria-label="Navigasi utama">
 <button class="active" data-tab="home">Beranda</button>
