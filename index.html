@@ -2393,7 +2393,30 @@ materialSearchInput.addEventListener('input', function(){
     module.style.cssText = 'font-size:12px;color:#176b87;margin-top:3px;';
 
     const snippet = document.createElement('div');
-    snippet.textContent = item.snippet + '...';
+   const snippetText = item.snippet + '...';
+const matchIndex = snippetText.toLowerCase().indexOf(keyword);
+
+if(matchIndex !== -1){
+  snippet.append(
+    document.createTextNode(snippetText.slice(0, matchIndex))
+  );
+
+  const highlight = document.createElement('mark');
+  highlight.textContent = snippetText.slice(
+    matchIndex,
+    matchIndex + keyword.length
+  );
+  highlight.style.cssText = 'background:#fff1a8;color:#203040;padding:1px 3px;border-radius:3px;';
+
+  snippet.append(
+    highlight,
+    document.createTextNode(
+      snippetText.slice(matchIndex + keyword.length)
+    )
+  );
+} else {
+  snippet.textContent = snippetText;
+}
     snippet.style.cssText = 'font-size:13px;color:#657786;margin-top:5px;';
 
     button.append(title, module, snippet);
