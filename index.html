@@ -75,6 +75,18 @@ tbody tr:hover{
 <p>Materi disusun mengikuti kisi-kisi SKB Pemeriksa Paten Ahli Pertama. Kita akan belajar dalam sesi kecil agar mudah dipahami dan didiskusikan.</p>
 <div class="muted">Progres belajar</div><div class="progress"><span id="progressbar"></span></div><p id="progresslabel" class="muted">0 dari 13 topik ditandai selesai</p>
 <div class="actions"><button class="primary" onclick="showTab('modules')">Mulai belajar</button><button class="secondary" onclick="openGeneralQuiz()">Kerjakan latihan</button></div></div>
+<div class="panel">
+  <h2>🔎 Cari Materi</h2>
+  <p class="muted">Temukan istilah, pembahasan, atau materi dari seluruh modul SKB Paten.</p>
+  <input
+    type="text"
+    id="materialSearch"
+    placeholder="Contoh: kebaruan, prior art, lisensi paten..."
+    autocomplete="off"
+    style="width:100%;padding:13px;border:1px solid #dce5ec;border-radius:10px;font:inherit;"
+  >
+  <div id="materialSearchResults"></div>
+</div>
 <div class="panel"><h2>Strategi belajar</h2><div class="grid">
 <div><h3>01 · Pahami</h3><p class="muted">Kenali istilah, prinsip, dan dasar hukum paten.</p></div>
 <div><h3>02 · Analisis</h3><p class="muted">Latih cara berpikir pemeriksa melalui contoh sederhana.</p></div>
