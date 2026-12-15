@@ -2889,7 +2889,27 @@ function openSession(topicIndex,sessionIndex){
       ← Kembali ke daftar sesi
     </button>
     <div class="crumb">${sessionLibrary[topicIndex].topic}</div>
-    ${session.body}
+    
+${session.body}
+
+${moduleReferences[topicIndex] ? `
+  <div class="panel" style="margin-top:24px;">
+    <h3>📚 Referensi Terkait</h3>
+    <p class="muted">Sumber hukum dan dokumen pendukung untuk materi ini.</p>
+    <ul>
+      ${moduleReferences[topicIndex].map(ref => `
+        <li style="margin-bottom:12px;">
+          <b>${ref.title}</b>
+          <p class="muted">${ref.note}</p>
+          <a href="${ref.url}" target="_blank" rel="noopener">
+            Buka dokumen →
+          </a>
+        </li>
+      `).join('')}
+    </ul>
+  </div>
+` : ''}
+
   `;
 
   const btn=document.getElementById('completeBtn');
