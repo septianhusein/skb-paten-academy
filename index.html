@@ -46,8 +46,14 @@ header{
   color:#203040;
 }
 
-.search-popover:hover .search-popup,
-.search-popover:focus-within .search-popup{
+/* Popup muncul saat hover di komputer atau saat diklik */
+@media (hover: hover) and (pointer: fine){
+  .search-popover:hover .search-popup{
+    display:block;
+  }
+}
+
+.search-popover.is-open .search-popup{
   display:block;
 }
 
