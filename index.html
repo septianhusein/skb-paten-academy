@@ -2572,7 +2572,38 @@ body:`
 ];
 
 // Struktur materi: satu topik dapat memiliki banyak sesi
-const sessionLibrary = topics.map((topic, i) => ({
+
+const moduleReferences = {
+  0: [
+    {
+      title: "UU Nomor 13 Tahun 2016 tentang Paten",
+      note: "Dasar hukum utama sistem paten di Indonesia.",
+      url: "https://peraturan.bpk.go.id/Details/37536/uu-no-13-tahun-2016"
+    },
+    {
+      title: "UU Nomor 65 Tahun 2024 tentang Perubahan Ketiga atas UU Paten",
+      note: "Perubahan terbaru terhadap UU Paten.",
+      url: "https://peraturan.bpk.go.id/Details/306515/uu-no-65-tahun-2024"
+    },
+    {
+      title: "Paris Convention",
+      note: "Perlindungan kekayaan industri dan hak prioritas.",
+      url: "https://www.wipo.int/treaties/en/ip/paris/"
+    },
+    {
+      title: "Patent Cooperation Treaty (PCT)",
+      note: "Sistem pengajuan permohonan paten internasional.",
+      url: "https://www.wipo.int/treaties/en/registration/pct/"
+    },
+    {
+      title: "TRIPS Agreement",
+      note: "Standar perlindungan kekayaan intelektual dalam perdagangan internasional.",
+      url: "https://www.wto.org/english/docs_e/legal_e/31bis_trips_01_e.htm"
+    }
+  ]
+};
+
+  const sessionLibrary = topics.map((topic, i) => ({
   topic: topic,
   sessions: lessons[i] ? [lessons[i]] : []
 }));
