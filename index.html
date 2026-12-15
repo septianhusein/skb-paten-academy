@@ -2334,6 +2334,80 @@ const sessionLibrary = topics.map((topic, i) => ({
   sessions: lessons[i] ? [lessons[i]] : []
 }));
 
+// FITUR PENCARIAN SELURUH MATERI
+const materialSearchInput = document.getElementById('materialSearch');
+const materialSearchResults = document.getElementById('materialSearchResults');
+
+materialSearchInput.addEventListener('input', function(){
+  const keyword = this.value.trim().toLowerCase();
+  materialSearchResults.innerHTML = '';
+
+  if(keyword.length < 2) return;
+
+  const matches = [];
+
+  sessionLibrary.forEach((topic, topicIndex) => {
+    topic.sessions.forEach((session, sessionIndex) => {
+      const temp = document.createElement('div');
+      temp.innerHTML = session.body;
+
+      const content = temp.textContent || temp.innerText || '';
+      const searchable = (topic.topic + ' ' + session.title + ' ' + content).toLowerCase();
+
+      const position = searchable.indexOf(keyword);
+
+      if(position !== -1){
+        const contentPosition = content.toLowerCase().indexOf(keyword);
+        const start = contentPosition >= 0 ? Math.max(0, contentPosition - 65) : 0;
+        const end = contentPosition >= 0 ? Math.min(content.length, contentPosition + keyword.length + 90) : 180;
+
+        matches.push({
+          topicIndex,
+          sessionIndex,
+          topic: topic.topic,
+          title: session.title,
+          snippet: content.slice(start, end)
+        });
+      }
+    });
+  });
+
+  if(matches.length === 0){
+    const empty = document.createElement('p');
+    empty.textContent = 'Materi tidak ditemukan. Coba kata kunci lain.';
+    empty.style.cssText = 'color:#657786;padding:10px 0;margin:0;';
+    materialSearchResults.appendChild(empty);
+    return;
+  }
+
+  matches.slice(0, 8).forEach(item => {
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.style.cssText = 'display:block;width:100%;text-align:left;background:white;color:#203040;border:1px solid #dce5ec;border-radius:10px;padding:12px;margin-top:8px;';
+
+    const title = document.createElement('strong');
+    title.textContent = item.title;
+
+    const module = document.createElement('div');
+    module.textContent = item.topic;
+    module.style.cssText = 'font-size:12px;color:#176b87;margin-top:3px;';
+
+    const snippet = document.createElement('div');
+    snippet.textContent = item.snippet + '...';
+    snippet.style.cssText = 'font-size:13px;color:#657786;margin-top:5px;';
+
+    button.append(title, module, snippet);
+
+    button.addEventListener('click', function(){
+      materialSearchInput.value = '';
+      materialSearchResults.innerHTML = '';
+      openSession(item.topicIndex, item.sessionIndex);
+    });
+
+    materialSearchResults.appendChild(button);
+  });
+});
+
 
 let completed=JSON.parse(localStorage.getItem('skbCompleted')||'[]'),
     completedSessions=JSON.parse(localStorage.getItem('skbCompletedSessions')||'[]'),
